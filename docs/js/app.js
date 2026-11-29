@@ -321,7 +321,71 @@ function router() {
   item.render(document.getElementById("view"));
 }
 
-window.addEventListener("load", router);
+function mountPageNavigation() {
+  const style = document.createElement("style");
+  style.textContent = `
+    #epso-page-navigation {
+      position: fixed;
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+    }
+    #epso-page-navigation > :is(a, button) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      box-sizing: border-box;
+      padding: 8px 14px;
+      border: 1px solid #8994a8;
+      border-radius: 10px;
+      background: #152034;
+      box-shadow: 0 3px 12px #0006;
+      color: #ffe166;
+      font: 600 0.9rem system-ui, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    #epso-page-navigation > :hover { border-color: #ffe166; }
+    #epso-page-navigation > :focus-visible {
+      outline: 2px solid #ffe166;
+      outline-offset: 3px;
+    }
+  `;
+  document.head.append(style);
+
+  const link = document.createElement("a");
+  link.href = "#/";
+  link.textContent = "Home";
+  link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const focusSearch = () => document.getElementById("home-search")?.focus();
+    if (!location.hash || location.hash === "#/") {
+      event.preventDefault();
+      focusSearch();
+      return;
+    }
+    window.addEventListener("hashchange", focusSearch, { once: true });
+  });
+  const topButton = document.createElement("button");
+  topButton.type = "button";
+  topButton.textContent = "Back to top";
+  topButton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+
+  const navigation = document.createElement("nav");
+  navigation.id = "epso-page-navigation";
+  navigation.setAttribute("aria-label", "Page shortcuts");
+  navigation.append(link, topButton);
+  document.body.append(navigation);
+}
+
+window.addEventListener("load", () => {
+  mountPageNavigation();
+  router();
+});
 window.addEventListener("hashchange", router);
 
 /* MOUNTED EXERCISES */
