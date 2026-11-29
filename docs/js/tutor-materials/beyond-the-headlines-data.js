@@ -913,15 +913,15 @@ export const headlineSections = [
           },
           {
             "type": "multiple-choice",
-            "prompt": "What is the most careful reading of “unprovoked” here?",
+            "prompt": "What does Johnson mean when he calls the attack “unprovoked”?",
             "options": [
               "The speaker says no political or security disagreements existed beforehand.",
               "The speaker accepts Russia’s reasons but objects only to the timing.",
               "The speaker says the conflict began before any Russian decision.",
-              "The speaker rejects a preceding provocation as justification for the attack."
+              "He says that Ukraine did nothing to provoke Russia into attacking."
             ],
             "answer": 3,
-            "guide": "A motive can exist even when a speaker rejects it as a justification."
+            "guide": "Focus on what Johnson claims about Ukraine’s actions before the attack."
           },
           {
             "type": "multiple-choice",
