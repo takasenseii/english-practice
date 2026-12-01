@@ -83,6 +83,82 @@ window.recordExerciseResult = function (exerciseId, attempted, correct) {
   window.updateGlobalStatsUI();
 };
 
+function mountUnifiedVisualSystem() {
+  if (document.getElementById("epso-unified-visual-system")) return;
+  const style = document.createElement("style");
+  style.id = "epso-unified-visual-system";
+  style.textContent = `
+    :root {
+      --epso-unit-text: #eef2fa;
+      --epso-unit-muted: #c0ccdd;
+      --epso-unit-card: #172437;
+      --epso-unit-card-dark: #0f192a;
+      --epso-unit-border: #4c607b;
+      --epso-unit-field: #0b1422;
+      --epso-unit-link: #ffe166;
+      --epso-unit-success: #a9efb7;
+      --epso-unit-error: #ffb0b0;
+    }
+    #menu, #view,
+    #menu button, #menu input, #menu select, #menu textarea,
+    #view button, #view input, #view select, #view textarea {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    }
+    #menu, #view { font-size: 1rem; line-height: 1.65; }
+    #menu h1, #view h1 { line-height: 1.2; }
+    #menu h2, #view h2 { line-height: 1.35; }
+    #menu .card, #view .card { border-radius: 16px; }
+    #menu .btn, #menu .backBtn, #view .btn, #view .backBtn,
+    #view button, #menu button { font-size: 1rem; }
+    body[data-epso-area="grammar"] #view {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 18px 48px;
+      color: var(--epso-unit-text);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    body[data-epso-area="grammar"] #view h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem) !important;
+      line-height: 1.2 !important;
+    }
+    body[data-epso-area="grammar"] #view h2 {
+      font-size: 1.45rem !important;
+      line-height: 1.35 !important;
+    }
+    body[data-epso-area="grammar"] #view h3 { line-height: 1.4 !important; }
+    body[data-epso-area="grammar"] #view p,
+    body[data-epso-area="grammar"] #view li,
+    body[data-epso-area="grammar"] #view label,
+    body[data-epso-area="grammar"] #view input,
+    body[data-epso-area="grammar"] #view select,
+    body[data-epso-area="grammar"] #view textarea,
+    body[data-epso-area="grammar"] #view button {
+      font-size: 1rem !important;
+    }
+    body[data-epso-area="grammar"] #view input,
+    body[data-epso-area="grammar"] #view select,
+    body[data-epso-area="grammar"] #view textarea {
+      line-height: 1.5;
+    }
+    body[data-epso-area="grammar"] #view .card,
+    body[data-epso-area="grammar"] #view .panel,
+    body[data-epso-area="grammar"] #view .exercise-card,
+    body[data-epso-area="grammar"] #view fieldset {
+      border-radius: 16px;
+    }
+    body[data-epso-area="grammar"] #view .q,
+    body[data-epso-area="grammar"] #view .option,
+    body[data-epso-area="grammar"] #view .choice {
+      line-height: 1.55;
+    }
+    @media (max-width: 600px) {
+      body[data-epso-area="grammar"] #view { padding: 8px 12px 35px; }
+    }
+  `;
+  document.head.append(style);
+}
+
 
 /* MENU + ROUTER */
 
@@ -256,6 +332,12 @@ function renderTutorUnit(courseId, unitId) {
 
 function router() {
   const route = (location.hash || "#/").replace("#/", "");
+  const grammarRoutes = new Set(["grammar", "avsan", "capital", "ppvsps", "sva", "timeprep"]);
+  document.body.dataset.epsoArea = grammarRoutes.has(route)
+    ? "grammar"
+    : route.startsWith("private-tutor")
+      ? "private-tutor"
+      : route || "home";
 
   if (route === "ibc-peel") {
     location.replace("#/peel");
@@ -383,6 +465,7 @@ function mountPageNavigation() {
 }
 
 window.addEventListener("load", () => {
+  mountUnifiedVisualSystem();
   mountPageNavigation();
   router();
 });
